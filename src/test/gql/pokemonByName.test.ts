@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { POKEMON_FIELDS, query } from "../helpers";
+import { CHLOROPHYLL, OVERGROW, VENUSAUR } from "../seeds";
 
 const POKEMON_BY_NAME = `
   query ($name: String!) {
@@ -30,20 +31,17 @@ describe("pokemonByName", () => {
     expect(res.data?.pokemonByName).toEqual({
       id: 3,
       name: "Venusaur",
-      category: "Seed Pokémon",
-      entry: "The plant blooms when it is absorbing solar energy.",
+      category: "Seed",
+      entry: VENUSAUR.entry,
       generation: 1,
-      sprite: "https://example.com/sprites/3.png",
+      sprite: VENUSAUR.sprite,
       types: ["Grass", "Poison"],
       immunities: [],
-      resistances: ["Water", "Electric", "Grass", "Fighting", "Fairy"],
-      weaknesses: ["Fire", "Ice", "Flying", "Psychic"],
+      resistances: ["Electric", "Fairy", "Fighting", "Grass", "Water"],
+      weaknesses: ["Fire", "Flying", "Ice", "Psychic"],
       abilities: [
-        {
-          name: "Overgrow",
-          effect: "Powers up Grass-type moves when the Pokémon's HP is low.",
-          isHidden: false,
-        },
+        { name: "Overgrow", effect: OVERGROW.effect, isHidden: false },
+        { name: "Chlorophyll", effect: CHLOROPHYLL.effect, isHidden: true },
       ],
       baseStats: {
         hp: 80,
@@ -58,7 +56,7 @@ describe("pokemonByName", () => {
         from: { id: "2", name: "Ivysaur" },
         to: null,
       },
-      measurement: { height: "2.0 m", weight: "100.0 kg" },
+      measurement: { height: `6' 07"`, weight: "220.5 lbs." },
     });
   });
 

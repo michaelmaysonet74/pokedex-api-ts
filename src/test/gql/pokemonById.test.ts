@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { POKEMON_FIELDS, query } from "../helpers";
-import { BULBASAUR } from "../seeds";
+import { BULBASAUR, CHLOROPHYLL, OVERGROW } from "../seeds";
 
 const POKEMON_BY_ID = `
   query ($id: Int!) {
@@ -23,19 +23,11 @@ describe("pokemonById", () => {
       sprite: BULBASAUR.sprite,
       types: ["Grass", "Poison"],
       immunities: [],
-      resistances: ["Water", "Electric", "Grass", "Fighting", "Fairy"],
-      weaknesses: ["Fire", "Ice", "Flying", "Psychic"],
+      resistances: ["Electric", "Fairy", "Fighting", "Grass", "Water"],
+      weaknesses: ["Fire", "Flying", "Ice", "Psychic"],
       abilities: [
-        {
-          name: "Overgrow",
-          effect: "Powers up Grass-type moves when the Pokémon's HP is low.",
-          isHidden: false,
-        },
-        {
-          name: "Chlorophyll",
-          effect: "Boosts the Pokémon's Speed stat in harsh sunlight.",
-          isHidden: true,
-        },
+        { name: "Overgrow", effect: OVERGROW.effect, isHidden: false },
+        { name: "Chlorophyll", effect: CHLOROPHYLL.effect, isHidden: true },
       ],
       baseStats: {
         hp: 45,
@@ -50,7 +42,7 @@ describe("pokemonById", () => {
         from: null,
         to: [{ id: "2", name: "Ivysaur" }],
       },
-      measurement: { height: "0.7 m", weight: "6.9 kg" },
+      measurement: { height: `2' 04"`, weight: "15.2 lbs." },
     });
   });
 
