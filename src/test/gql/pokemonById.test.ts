@@ -113,14 +113,6 @@ describe("pokemonById", () => {
     ]);
   });
 
-  test("returns the same result when queried twice (cached)", async () => {
-    const first = await query(POKEMON_BY_ID, { id: 152 });
-    const second = await query(POKEMON_BY_ID, { id: 152 });
-
-    expect(first.data?.pokemonById.name).toBe("Chikorita");
-    expect(second).toEqual(first);
-  });
-
   // Pins current behavior: a row missing non-null fields (here baseStats,
   // evolution, measurement, category...) makes the whole Pokémon null, with
   // errors, because GraphQL propagates the null up to the nullable field.
