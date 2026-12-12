@@ -8,6 +8,16 @@ Run `npx prettier --write <file>` whenever you create or modify a file to ensure
 
 Match the indentation of closing brackets (`}`, `]`, `)`) to the column position of their corresponding opening keyword/bracket. Don't use extra indentation — keep it consistent with the rest of the codebase.
 
+## 3. Always create a branch before writing code changes
+
+Before creating or modifying any file, check the current branch with `git branch --show-current`. If it is `main`, create and switch to a new branch first (`git switch -c <branch-name>`). Never write changes directly on `main`.
+
+Branch names follow the format `DEX-<n>`, where `<n>` is one more than the number of the most recently merged branch. Find it from the latest merge commit on `main` (e.g. `git log main --merges -1 --oneline` shows `Merge pull request #4 from michaelmaysonet74/DEX-29`, so the next branch is `DEX-30`).
+
+## 4. Never commit or push without approval
+
+NEVER run `git commit` or `git push` until the user has reviewed the changes and explicitly approved. Approval applies only to the changes it was given for; ask again for each new commit or push.
+
 ---
 
 # Architecture Overview

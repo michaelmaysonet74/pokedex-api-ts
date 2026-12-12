@@ -118,10 +118,10 @@ export const pokemon = pgTable("pokemon", {
   entry: text("entry"),
   generation: integer("generation"),
   sprite: text("sprite"),
-  types: text("types").array(),
-  immunities: text("immunities").array(),
-  resistances: text("resistances").array(),
-  weaknesses: text("weaknesses").array(),
+  types: jsonb("types").$type<string[]>(),
+  immunities: jsonb("immunities").$type<string[]>(),
+  resistances: jsonb("resistances").$type<string[]>(),
+  weaknesses: jsonb("weaknesses").$type<string[]>(),
 });
 
 export const pokemonRelations = relations(pokemon, ({ many, one }) => ({
