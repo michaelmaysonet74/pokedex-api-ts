@@ -4,9 +4,10 @@ import { eq } from "drizzle-orm";
 import db from "../../db";
 import { pokemon } from "../../db/schema";
 import { POKEMON_FIELDS, query } from "../helpers";
+import { INCOMPLETE_ID } from "../seeds";
 
-// The seeded IDs, in order. 999 is the Pokémon missing required data.
-const ALL_IDS = [1, 2, 3, 152, 999];
+// The seeded IDs, in order. INCOMPLETE_ID is the Pokémon missing required data.
+const ALL_IDS = [1, 2, 3, 152, INCOMPLETE_ID];
 
 const LIST_IDS = `
   query ($limit: Int, $offset: Int) {
@@ -46,7 +47,7 @@ describe("listPokemon", () => {
     try {
       await db.insert(pokemon).values({ id: 100, name: "Inserted last" });
 
-      expect(await listIds({})).toEqual([1, 2, 3, 100, 152, 999]);
+      expect(await listIds({})).toEqual([1, 2, 3, 100, 152, INCOMPLETE_ID]);
     } finally {
       await db.delete(pokemon).where(eq(pokemon.id, 100));
     }
@@ -58,7 +59,7 @@ describe("listPokemon", () => {
     });
 
     test("offset skips the first N", async () => {
-      expect(await listIds({ offset: 2 })).toEqual([3, 152, 999]);
+      expect(await listIds({ offset: 2 })).toEqual([3, 152, INCOMPLETE_ID]);
     });
 
     test("limit and offset together return a page", async () => {
@@ -106,7 +107,7 @@ describe("listPokemon", () => {
   });
 
   // Pins current behavior: as with pokemonByGeneration, one Pokémon missing
-  // required data (999) nulls the entire response, so an unpaginated query
+  // required data (INCOMPLETE_ID) nulls the entire response, so an unpaginated query
   // asking for `category` fails.
   test("one Pokémon missing required data nulls the whole response", async () => {
     const res = await query(`{ listPokemon { id category } }`);

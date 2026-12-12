@@ -73,8 +73,11 @@ export const CHIKORITA = {
 
 // A Pokémon row with no abilities, base stats, evolution chain or
 // measurements, to pin how the API behaves when relations are missing.
+// Its ID is past every real Pokémon, so it sorts last in lists.
+export const INCOMPLETE_ID = 9999;
+
 export const INCOMPLETE = {
-  id: 999,
+  id: INCOMPLETE_ID,
   name: "Incomplete",
   category: null,
   entry: null,

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 
 import { POKEMON_FIELDS, query } from "../helpers";
-import { BULBASAUR, CHLOROPHYLL, OVERGROW } from "../seeds";
+import { BULBASAUR, CHLOROPHYLL, INCOMPLETE_ID, OVERGROW } from "../seeds";
 
 const POKEMON_BY_ID = `
   query ($id: Int!) {
@@ -111,7 +111,7 @@ describe("pokemonById", () => {
   // Yoga masks the real message ("Cannot return null for non-nullable field
   // Pokemon.category.") as "Unexpected error." and logs it server-side.
   test("returns null with a masked error when required data is missing", async () => {
-    const res = await query(POKEMON_BY_ID, { id: 999 });
+    const res = await query(POKEMON_BY_ID, { id: INCOMPLETE_ID });
 
     expect(res.data?.pokemonById).toBeNull();
     expect(res.errors).toHaveLength(1);
